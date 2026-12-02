@@ -5,12 +5,11 @@ Generate iwd config from easyroam .p12 files.
 
     chmod +x easyroam_iwd.sh
     ./easyroam_iwd.sh >eduroam.8021x
-    sudo cp eduroam.8021x /var/lib/iwd
+    sudo mv eduroam.8021x /var/lib/iwd
 
 #### Notes
 
-Setting a password for the client key is fairly useless,
-because the password is included in plain text in the
-output file. 
-
-TODO: find a way to not store EAP-TLS-ClientKeyPassphrase in plaintext
+Setting a passphrase for the client key will include it in plaintext
+in the output file for convenience. Simply delete the line starting
+with `EAP-TLS-ClientKeyPassphrase` if you wish to be asked for the
+client key passphrase every time.
