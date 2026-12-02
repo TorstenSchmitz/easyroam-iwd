@@ -49,9 +49,11 @@ if [[ $? -ne 0 ]]; then
 fi
 
 identity=$(openssl x509 -noout -subject <<<${CLIENT_CERT} | awk -F= '{print $NF}')
+expiration=$(openssl x509 -noout -enddate -dateopt iso_8601 <<<${CLIENT_CERT} | awk -F= '{print $NF}' | date --rfc-email -f -)
 
 # eduroam.8021x
 cat <<EOF
+# expires: ${expiration}
 [Security]
 EAP-Method=TLS
 EAP-Identity=${identity}
