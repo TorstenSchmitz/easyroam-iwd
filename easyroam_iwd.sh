@@ -24,6 +24,11 @@ if [ $# -ne 1 ]; then
 	print_usage
 	exit 0
 fi
+printf "%s" "private key export password: " >&2
+read -r passphrase
+if [ -z "$passphrase" ]; then
+	passphrase=$(openssl rand -base64 24)
+fi
 deps_check
 
 infile="$1"
@@ -32,11 +37,6 @@ if [ ! "${infile##*.}" = "p12" ]; then
 	exit 1
 fi
 file=$(basename "$infile")
-printf "%s" "private key export password: " >&2
-read -r passphrase
-if [ -z "$passphrase" ]; then
-	passphrase=$(openssl rand -base64 24)
-fi
 
 legacy="-legacy"
 # extract data from pkcs12
