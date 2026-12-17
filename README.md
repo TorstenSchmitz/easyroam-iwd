@@ -1,10 +1,8 @@
-
-Generate iwd config from easyroam .p12 files.
-
+# Generate iwd config from easyroam .p12 files.
 ### Typical usage:
 
     chmod +x easyroam_iwd.sh
-    ./easyroam_iwd.sh >eduroam.8021x
+    ./easyroam_iwd.sh your-easyrom-file.p12 >eduroam.8021x
     sudo mv eduroam.8021x /var/lib/iwd
 
 #### Notes
